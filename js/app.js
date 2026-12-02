@@ -59,8 +59,37 @@ function calculateSpeed() {
     resultTextMain.textContent = "Viteza media: " + String(speed.toFixed(1)) + " km/h";
 }
 
+function clearForm() {
+    const distanceInput = document.getElementById("distance");
+    const timeInput = document.getElementById("time");
+
+    distanceInput.value = "";
+    timeInput.value = "";
+
+    distanceInput.classList.remove("input-error");
+    timeInput.classList.remove("input-error");
+
+    const distanceError = document.getElementById("distance-error");
+    const timeError = document.getElementById("time-error");
+
+    distanceError.classList.remove("shown");
+    distanceError.classList.add("hidden");
+
+    timeError.classList.remove("shown");
+    timeError.classList.add("hidden");
+
+    const result = document.getElementById("result");
+    result.classList.remove("shown");
+    result.classList.add("hidden");
+}
+
 const submit = document.getElementById("calculate");
 submit.addEventListener("click", () => {
     calculateSpeed();
+})
+
+const clear = document.getElementById("clear");
+clear.addEventListener("click", () => {
+    clearForm();
 })
 
