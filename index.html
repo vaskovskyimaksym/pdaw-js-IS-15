@@ -14,12 +14,17 @@
             
             <label for="distance">Distanta, km</label>
             <input id="distance" name="distance" type="number" min="1" max="300">
+            <label class="error hidden" id="distance-error" for="distance">Distanta e intre 1 si 300 km</label>
 
             <label for="time">Timpul, ore</label>
             <input id="time" name="time" type="number" min="0.5" max="24">
+            <label class="error hidden" id="time-error" for="time">Timpul e intre 0.5 si 24 ore</label>
 
             <button id="calculate" type="button">Calculeaza</button>
-            <div id="result" class="hidden"></div>
+            <div id="result" class="hidden">
+                <h2 id="result-text-main"></h2>
+                <span id="result-text-lower"></span>
+            </div>
         </form>
     </div>
 </body>

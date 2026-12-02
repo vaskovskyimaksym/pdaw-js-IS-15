@@ -8,6 +8,12 @@ h1 {
     margin: 0
 }
 
+h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+}
+
 form {
     display: flex;
     flex-direction: column;
@@ -24,11 +30,6 @@ input {
     border-color: #dddddd;
     border-width: 2px;
     border-radius: 5px;
-}
-
-input:invalid {
-  border-color: red;
-  color: red;
 }
 
 label {
@@ -52,11 +53,24 @@ button {
     align-items: center;
     justify-content: center;
     margin-top: 20px;
+    height: 80px;
+    border-radius: 5px;
+    gap: 10px;
 }
 
 .description {
     color: #6a6a6a;
     margin-top: 10px;
+}
+
+.input-error {
+    border-color: red;
+}
+
+.error {
+    color: red;
+    font-size: 12px;
+    margin-top: 5px;
 }
 
 .form-container {

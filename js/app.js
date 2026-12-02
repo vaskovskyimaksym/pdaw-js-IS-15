@@ -1,14 +1,26 @@
 function calculateSpeed() {
-    const distanceEle = document.getElementById("distance");
-    const timeEle = document.getElementById("time");
+    const distanceInput = document.getElementById("distance");
+    const timeInput = document.getElementById("time");
 
-    const distance = parseFloat(distanceEle.value);
-    const time = parseFloat(timeEle.value);
+    const distance = parseFloat(distanceInput.value);
+    const time = parseFloat(timeInput.value);
+
+    const distanceError = document.getElementById("distance-error");
+    const timeError = document.getElementById("time-error");
+
 
     if (!distance || distance < 1 || distance > 300) {
+        distanceInput.classList.add("input-error");
+
+        distanceError.classList.add("shown");
+        distanceError.classList.remove("hidden");
         return
     }
     if (!time || time < 0.5 || time > 24) {
+        timeInput.classList.add("input-error");
+
+        timeError.classList.add("shown");
+        timeError.classList.remove("hidden");
         return
     }
 
@@ -19,18 +31,32 @@ function calculateSpeed() {
     result.classList.remove("hidden");
     result.classList.add("shown");
 
-    
+    distanceError.classList.remove("shown");
+    distanceError.classList.add("hidden");
+
+    timeError.classList.remove("shown");
+    timeError.classList.add("hidden");
+
+    distanceInput.classList.remove("input-error");
+    timeInput.classList.remove("input-error");
+
+    const resultTextLower = document.getElementById("result-text-lower");
+
     if (speed > 25) {
         result.classList.add("race-pace");
+        resultTextLower.textContent = "Ritm de cursă!";
     }
     else if (speed < 15) {
         result.classList.add("walking-pace");
+        resultTextLower.textContent = "Ritm de plimbare";
     }
     else {
         result.classList.add("good-pace");
+        resultTextLower.textContent = "Ritm bun";
     }
 
-    result.textContent = "Viteza media: " + String(speed.toFixed(1));
+    const resultTextMain = document.getElementById("result-text-main");
+    resultTextMain.textContent = "Viteza media: " + String(speed.toFixed(1)) + " km/h";
 }
 
 const submit = document.getElementById("calculate");
